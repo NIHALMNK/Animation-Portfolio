@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Coming-soon page animations */
+.orb {
+  position: absolute;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+.orb-a {
+  background: #8b5cf6;
+  top: -6rem;
+  left: -6rem;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+.orb-b {
+  background: #06b6d4;
+  bottom: -8rem;
+  right: -6rem;
+  animation: drift 18s ease-in-out infinite alternate-reverse;
+}
+@keyframes drift {
+  to {
+    transform: translate(6rem, 4rem) scale(1.15);
+  }
+}
+
+.frame {
+  animation: frame 1.5s ease-in-out infinite;
+}
+@keyframes frame {
+  0%, 100% { background-color: color-mix(in srgb, var(--foreground) 20%, transparent); }
+  50% { background-color: var(--foreground); }
+}
+
+.pulse-dot {
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% { opacity: 0.3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb, .frame, .pulse-dot { animation: none; }
+}
